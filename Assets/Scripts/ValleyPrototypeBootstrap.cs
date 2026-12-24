@@ -14,6 +14,7 @@ public class ValleyPrototypeBootstrap : MonoBehaviour
     {
         if (FindObjectOfType<QuestManager>() == null) new GameObject("QuestManager").AddComponent<QuestManager>();
         MakeMaterials();
+        BuildLighting();
         BuildGround();
         BuildMountains();
         BuildPath();
@@ -70,6 +71,23 @@ public class ValleyPrototypeBootstrap : MonoBehaviour
         o.transform.localScale = scale;
         o.GetComponent<Renderer>().material = mat;
         return o;
+    }
+
+    private void BuildLighting()
+    {
+        RenderSettings.ambientLight = new Color(0.48f, 0.52f, 0.58f);
+        RenderSettings.fog = true;
+        RenderSettings.fogColor = new Color(0.42f, 0.49f, 0.53f);
+        RenderSettings.fogMode = FogMode.Exponential;
+        RenderSettings.fogDensity = 0.008f;
+
+        GameObject sun = new GameObject("Vadi Güneşi");
+        sun.transform.SetParent(transform);
+        sun.transform.rotation = Quaternion.Euler(42f, -32f, 0f);
+        Light sunlight = sun.AddComponent<Light>();
+        sunlight.type = LightType.Directional;
+        sunlight.intensity = 1.15f;
+        sunlight.color = new Color(1f, 0.91f, 0.78f);
     }
 
     private void BuildGround()
