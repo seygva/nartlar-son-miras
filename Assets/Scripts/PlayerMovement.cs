@@ -23,15 +23,17 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         if (cameraTransform == null) return;
-        float x = Input.GetAxisRaw("Horizontal");
-        float z = Input.GetAxisRaw("Vertical");
+        Vector2 mobileInput = MobileControls.MoveInput;
+        float x = Application.isMobilePlatform ? mobileInput.x : Input.GetAxisRaw("Horizontal");
+        float z = Application.isMobilePlatform ? mobileInput.y : Input.GetAxisRaw("Vertical");
         Vector3 input = new Vector3(x, 0f, z).normalized;
         Vector3 forward = cameraTransform.forward;
         Vector3 right = cameraTransform.right;
         forward.y = 0f; right.y = 0f;
         forward.Normalize(); right.Normalize();
         Vector3 move = (forward * input.z + right * input.x).normalized;
-        float speed = Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed;
+        bool running = Input.GetKey(KeyCode.LeftShift) || (Application.isMobilePlatform && MobileControls.RunHeld);
+        float speed = running ? runSpeed : walkSpeed;
 
         if (move.sqrMagnitude > 0.01f)
         {
