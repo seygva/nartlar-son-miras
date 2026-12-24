@@ -4,7 +4,7 @@ using UnityEngine.Events;
 public class Health : MonoBehaviour
 {
     public int maxHealth = 100;
-    public UnityEvent onDied;
+    public UnityEvent onDied = new UnityEvent();
     public int CurrentHealth { get; private set; }
     private void Awake() => CurrentHealth = maxHealth;
 
