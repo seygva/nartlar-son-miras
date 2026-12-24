@@ -1,13 +1,11 @@
-# İlk Test Sahnesini Kurma
+# İlk Test Sahnesi
 
-1. Unity'de yeni bir 3D sahne açın ve `Assets/Scenes/Valley_Prototype.unity` olarak kaydedin.
-2. Bir Plane ekleyin; ölçeğini (8, 1, 8) yapın.
-3. Bir Capsule ekleyip adını `Player` yapın, Tag değerini `Player` seçin.
-4. Player'a CharacterController, PlayerMovement ve Health ekleyin.
-5. Boş GameObject oluşturup `CameraRig` adını verin; ThirdPersonCamera ekleyin.
-6. Main Camera'yı ThirdPersonCamera içindeki Camera Transform alanına; Player'ı Target alanına sürükleyin.
-7. PlayerMovement içindeki Camera Transform alanına Main Camera'yı verin.
-8. Plane çevresine birkaç Cube ekleyerek geçici kayalar/duvarlar oluşturun.
-9. Play'e basın.
+İlk vadi alanı için kurulum yönergesi:
+[`Documentation/03_VALLEY_PROTOTYPE_SETUP.md`](../../Documentation/03_VALLEY_PROTOTYPE_SETUP.md)
 
-Not: Bu aşamada geçici Unity primitive objeleri kullanılır. Nihai köy, karakter modeli, animasyon ve çevre sanatları henüz eklenmemiştir.
+1. Unity'de boş bir 3D sahne açın.
+2. Hierarchy > Create Empty ile `ValleyPrototype` adlı boş nesne oluşturun.
+3. Nesneye `ValleyPrototypeBootstrap` bileşenini ekleyin.
+4. Play'e basın. Köy meydanı, evler, ateş, patika, ağaçlar, dağlar, harabe, oyuncu ve kamera otomatik oluşturulur.
+
+Not: Alan şu an geçici Unity primitive şekillerinden oluşan bir blockout prototipidir; nihai modeller veya kalıcı sahne dosyası değildir. Hareket kodu için Active Input Handling ayarını Both veya Input Manager (Old) yapın.
