@@ -34,5 +34,12 @@ Unity Hub kurulumunda:
 - J / sol fare: saldır
 - Android: sol yön tuşları, sağ KOŞ / VUR / ETKİLEŞ; kamera için ekranın sağ üst/orta bölümünde sürükle.
 
+## APK / Windows derlemesi
+Unity Editor açıldıktan sonra üst menüden:
+- Android APK: `Nartlar > Build > Android APK`
+- Windows: `Nartlar > Build > Windows`
+
+Android APK çıktısı proje klasöründeki `Builds/Android/Nartlar.apk` konumuna yazılır. Windows çıktısı `Builds/Windows/Nartlar.exe` olur. Android derlemesi için Unity Hub'da Android Build Support, Android SDK & NDK Tools ve OpenJDK modülleri kurulu olmalıdır. İlk derlemede Unity platform değiştirirken kısa bir yeniden yükleme yapabilir.
+
 ## Önemli
 Bu ilk sahne prototip üreticisidir; modeller hâlâ Unity primitive şekilleridir. Unity Editor açılışı, C# derlemesi, Play Mode, Android Build ve gerçek cihaz testi henüz doğrulanmamıştır. İlk açılışta Console hataları görülürse önce bu hatalar düzeltilmelidir.
