@@ -198,6 +198,7 @@ public class ValleyPrototypeBootstrap : MonoBehaviour
         PlayerMovement movement = player.AddComponent<PlayerMovement>();
         player.AddComponent<Health>().maxHealth = 100;
         player.AddComponent<PlayerCombat>();
+        player.AddComponent<MobileControls>();
         player.AddComponent<PlayerInteractor>();
 
         GameObject visual = GameObject.CreatePrimitive(PrimitiveType.Capsule);
