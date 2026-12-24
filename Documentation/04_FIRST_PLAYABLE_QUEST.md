@@ -17,6 +17,7 @@ Bu aşama, gri-kutu vadi sahnesine ilk görev ve temel çatışma döngüsünü 
 - Space: zıpla
 - E: bakılan NPC/işaret ile etkileşim
 - J veya sol fare: yakın dövüş
+- Android dokunmatik: sol tarafta yön tuşları; sağ tarafta koş, vur ve etkileşim
 
 ## İlk görev: İzlerin Ardında
 1. Meydandaki köy büyüğüne yaklaşın ve kamerayı ona çevirin.
@@ -29,5 +30,6 @@ Bu aşama, gri-kutu vadi sahnesine ilk görev ve temel çatışma döngüsünü 
 - Görev durumu `QuestManager` tarafından tutulur; oyun oturumu boyunca geçerlidir, henüz kayıt sistemine yazılmaz.
 - Etkileşim, kameranın merkezinden çıkan raycast ile çalışır.
 - Düşman basit takip/yakın saldırı davranışı kullanır; navmesh, animasyon ve gelişmiş savaş henüz yoktur.
+- Dokunmatik arayüz prototip seviyesindedir; Unity Editor masaüstünde görünmez, gerçek Android cihazda denenmelidir.
 - Bu sahne Play modunda kodla üretilir. Unity Editor'da açılıp derlenerek test edilmedi; bu nedenle çalıştığı doğrulanmış bir APK değildir.
 - Eski Input Manager kullanılır. Yeni Input System tek başına etkinse bu kontroller çalışmaz.
