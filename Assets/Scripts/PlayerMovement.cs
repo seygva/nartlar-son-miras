@@ -42,7 +42,8 @@ public class PlayerMovement : MonoBehaviour
         }
         controller.Move(move * speed * Time.deltaTime);
         if (controller.isGrounded && verticalVelocity.y < 0f) verticalVelocity.y = -2f;
-        if (controller.isGrounded && Input.GetButtonDown("Jump"))
+        bool jump = Input.GetButtonDown("Jump") || (Application.isMobilePlatform && MobileControls.ConsumeJump());
+        if (controller.isGrounded && jump)
             verticalVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         verticalVelocity.y += gravity * Time.deltaTime;
         controller.Move(verticalVelocity * Time.deltaTime);
