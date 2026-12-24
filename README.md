@@ -25,19 +25,19 @@ Bu depo artık Unity 6.3 LTS proje yapısını, paket manifestini ve açılış 
 Nart anlatılarının farklı Adıge/Çerkes derlemelerinde varyantları bulunur. Kaynakla doğrulanmayan yeni olaylar, mitolojik gerçek olarak değil **oyun için özgün kurgu** olarak işaretlenecektir.
 
 ## Yol haritası
-1. Oynanabilir karakter ve kamera
-2. İlk köy/orman test alanı
-3. Etkileşim ve görev sistemi
-4. Savaş, düşman ve can sistemi
-5. Mitoloji araştırması ve ana hikâye
-6. Android dokunmatik kontrolleri ve derleme
+1. Unity Editor derleme ve Play Mode doğrulaması
+2. Gerçek 3D karakter, animasyon ve çevre varlıkları
+3. Diyalog, görev günlüğü ve kayıt sistemi
+4. Savaş dengesi, düşman davranışı ve efektler
+5. Kaynaklı Nart mitolojisi ana hikâyesi
+6. Android cihaz testi ve APK optimizasyonu
 
 
 ## Güncel prototip kapsamı
 - Procedural gri-kutu Unutulmuş Vadi sahnesi
 - Köy büyüğü ile başlayan ve taş işaretini inceleyip geri dönerek tamamlanan ilk görev
 - Basit yakın dövüş ve takip eden düşman
-- Android için temel dokunmatik hareket/koş/vur/etkileşim kontrolleri
+- Android için temel dokunmatik hareket/koş/zıpla/vur/etkileşim ve sürüklemeli kamera
 
 Kurulum ve görev akışı: [İlk oynanabilir görev dilimi](Documentation/04_FIRST_PLAYABLE_QUEST.md).
 
