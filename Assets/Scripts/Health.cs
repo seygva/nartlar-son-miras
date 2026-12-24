@@ -8,6 +8,12 @@ public class Health : MonoBehaviour
     public int CurrentHealth { get; private set; }
     private void Awake() => CurrentHealth = maxHealth;
 
+    public void SetMaxHealth(int value)
+    {
+        maxHealth = Mathf.Max(1, value);
+        CurrentHealth = maxHealth;
+    }
+
     public void TakeDamage(int amount)
     {
         if (CurrentHealth <= 0) return;
