@@ -200,7 +200,7 @@ public class ValleyPrototypeBootstrap : MonoBehaviour
         enemy.transform.SetParent(transform);
         enemy.transform.position = new Vector3(3, 1, 25);
         enemy.GetComponent<Renderer>().material = darkStone;
-        enemy.AddComponent<Health>().maxHealth = 50;
+        enemy.AddComponent<Health>().SetMaxHealth(50);
         enemy.AddComponent<EnemyAI>();
     }
 
@@ -214,7 +214,7 @@ public class ValleyPrototypeBootstrap : MonoBehaviour
         cc.radius = 0.42f;
         cc.center = new Vector3(0, 1f, 0);
         PlayerMovement movement = player.AddComponent<PlayerMovement>();
-        player.AddComponent<Health>().maxHealth = 100;
+        player.AddComponent<Health>().SetMaxHealth(100);
         player.AddComponent<PlayerCombat>();
         player.AddComponent<MobileControls>();
         player.AddComponent<PlayerInteractor>();
