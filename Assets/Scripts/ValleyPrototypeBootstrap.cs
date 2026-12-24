@@ -12,6 +12,7 @@ public class ValleyPrototypeBootstrap : MonoBehaviour
 
     private void Start()
     {
+        if (FindObjectOfType<QuestManager>() == null) new GameObject("QuestManager").AddComponent<QuestManager>();
         MakeMaterials();
         BuildGround();
         BuildMountains();
@@ -151,6 +152,7 @@ public class ValleyPrototypeBootstrap : MonoBehaviour
         elder.transform.SetParent(transform);
         elder.transform.position = new Vector3(0, 1, 5);
         elder.GetComponent<Renderer>().material = plaster;
+        elder.AddComponent<QuestNPC>();
     }
 
     private void MakeHut(Vector3 p, string name)
@@ -172,18 +174,31 @@ public class ValleyPrototypeBootstrap : MonoBehaviour
                 new Vector3(1.1f, 2.6f, 0.8f), darkStone, new Vector3(0, i * 13, 8));
         }
         Block("Harabe Sunak", center + new Vector3(0, 0.35f, 0), new Vector3(3, 0.7f, 3), stone);
-        Block("Taş Üzerindeki İşaret", center + new Vector3(0, 1.5f, 0), new Vector3(0.18f, 1.2f, 0.18f), glow);
+        GameObject rune = Block("Taş Üzerindeki İşaret", center + new Vector3(0, 1.5f, 0), new Vector3(0.18f, 1.2f, 0.18f), glow);
+        rune.AddComponent<WorldClue>();
+
+        GameObject enemy = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        enemy.name = "Vadi Yağmacısı";
+        enemy.transform.SetParent(transform);
+        enemy.transform.position = new Vector3(3, 1, 25);
+        enemy.GetComponent<Renderer>().material = darkStone;
+        enemy.AddComponent<Health>().maxHealth = 50;
+        enemy.AddComponent<EnemyAI>();
     }
 
     private void BuildPlayer()
     {
         GameObject player = new GameObject("Player");
+        player.tag = "Player";
         player.transform.position = new Vector3(0, 1.1f, -12);
         CharacterController cc = player.AddComponent<CharacterController>();
         cc.height = 2f;
         cc.radius = 0.42f;
         cc.center = new Vector3(0, 1f, 0);
         PlayerMovement movement = player.AddComponent<PlayerMovement>();
+        player.AddComponent<Health>().maxHealth = 100;
+        player.AddComponent<PlayerCombat>();
+        player.AddComponent<PlayerInteractor>();
 
         GameObject visual = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         visual.name = "Geçici Oyuncu Görünümü";
@@ -206,6 +221,7 @@ public class ValleyPrototypeBootstrap : MonoBehaviour
         follow.target = player.transform;
         follow.cameraTransform = cam.transform;
         movement.cameraTransform = cam.transform;
+        player.GetComponent<PlayerInteractor>().view = cam.transform;
         cam.transform.position = player.transform.position + new Vector3(0, 3, -5);
     }
 }
