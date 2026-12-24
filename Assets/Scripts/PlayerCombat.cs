@@ -17,7 +17,7 @@ public class PlayerCombat : MonoBehaviour
             foreach (Collider hit in hits)
             {
                 Health health = hit.GetComponentInParent<Health>();
-                if (health != null && hit.transform.root != transform.root && hit.CompareTag("Enemy"))
+                if (health != null && hit.transform.root != transform.root && hit.GetComponentInParent<EnemyAI>() != null)
                 {
                     health.TakeDamage(damage);
                     break;
