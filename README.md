@@ -33,3 +33,14 @@ Nart anlatılarının farklı Adıge/Çerkes derlemelerinde varyantları bulunur
 4. Savaş, düşman ve can sistemi
 5. Mitoloji araştırması ve ana hikâye
 6. Android dokunmatik kontrolleri ve derleme
+
+
+## Güncel prototip kapsamı
+- Procedural gri-kutu Unutulmuş Vadi sahnesi
+- Köy büyüğü ile başlayan ve taş işaretini inceleyip geri dönerek tamamlanan ilk görev
+- Basit yakın dövüş ve takip eden düşman
+- Android için temel dokunmatik hareket/koş/vur/etkileşim kontrolleri
+
+Kurulum ve görev akışı: [İlk oynanabilir görev dilimi](Documentation/04_FIRST_PLAYABLE_QUEST.md).
+
+**Durum:** Kaynak kodları depoda; Unity Editor derlemesi ve gerçek cihaz testi henüz yapılmadı. Bu depo şu anda hazır APK içermez.
