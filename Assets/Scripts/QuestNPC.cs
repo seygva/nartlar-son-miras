@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class QuestNPC : Interactable
 {
-    private void Reset() { prompt = "Köy büyüğüyle konuş"; }
+    private void Awake() { prompt = "Köy büyüğüyle konuş"; }
 
     public override void Interact(GameObject actor)
     {
