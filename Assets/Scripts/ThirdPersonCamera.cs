@@ -12,6 +12,8 @@ public class ThirdPersonCamera : MonoBehaviour
     public float smoothSpeed = 14f;
     private float yaw;
     private float pitch = 18f;
+    private int lookFingerId = -1;
+    public float touchSensitivity = 0.16f;
 
     private void Start()
     {
@@ -19,6 +21,30 @@ public class ThirdPersonCamera : MonoBehaviour
         if (target != null) yaw = target.eulerAngles.y;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+    }
+
+    private void HandleTouchLook()
+    {
+        if (Input.touchCount == 0) { lookFingerId = -1; return; }
+
+        for (int i = 0; i < Input.touchCount; i++)
+        {
+            Touch touch = Input.GetTouch(i);
+            if (lookFingerId == -1 && touch.phase == TouchPhase.Began &&
+                touch.position.x > Screen.width * 0.52f &&
+                touch.position.y > Screen.height * 0.32f)
+                lookFingerId = touch.fingerId;
+
+            if (touch.fingerId != lookFingerId) continue;
+            if (touch.phase == TouchPhase.Moved)
+            {
+                yaw += touch.deltaPosition.x * touchSensitivity;
+                pitch -= touch.deltaPosition.y * touchSensitivity;
+                pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
+            }
+            if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
+                lookFingerId = -1;
+        }
     }
 
     private void LateUpdate()
@@ -30,7 +56,11 @@ public class ThirdPersonCamera : MonoBehaviour
             Cursor.lockState = wasLocked ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = wasLocked;
         }
-        if (Cursor.lockState == CursorLockMode.Locked)
+        if (Application.isMobilePlatform)
+        {
+            HandleTouchLook();
+        }
+        else if (Cursor.lockState == CursorLockMode.Locked)
         {
             yaw += Input.GetAxis("Mouse X") * sensitivity * 3f;
             pitch -= Input.GetAxis("Mouse Y") * sensitivity * 3f;
