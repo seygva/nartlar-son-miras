@@ -208,7 +208,7 @@ public class ValleyPrototypeBootstrap : MonoBehaviour
     {
         GameObject player = new GameObject("Player");
         player.tag = "Player";
-        player.transform.position = new Vector3(0, 1.1f, -12);
+        player.transform.position = new Vector3(0, -0.1f, -12);
         CharacterController cc = player.AddComponent<CharacterController>();
         cc.height = 2f;
         cc.radius = 0.42f;
