@@ -1,7 +1,7 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!29 &1
- occlusionCullingSettings:
+OcclusionCullingSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_OcclusionBakeSettings:
@@ -11,7 +11,7 @@
   m_SceneGUID: 00000000000000000000000000000000
   m_OcclusionCullingData: {fileID: 0}
 --- !u!104 &2
- RenderSettings:
+RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 9
   m_Fog: 1
@@ -38,7 +38,7 @@
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
 --- !u!157 &3
- LightmapSettings:
+LightmapSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 13
   m_GIWorkflowMode: 1
