@@ -23,9 +23,13 @@ public class PlayerInteractor : MonoBehaviour
 
     private void OnGUI()
     {
-        if (focused == null) return;
-        GUI.Box(new Rect(Screen.width * 0.5f - 145, Screen.height - 92, 290, 38), "[E] " + focused.Prompt);
         if (QuestManager.Instance != null)
-            GUI.Label(new Rect(18, 18, 520, 52), QuestManager.Instance.CurrentMessage);
+        {
+            GUI.Box(new Rect(14, 14, 430, 54), "GÖREV\n" + QuestManager.Instance.CurrentMessage);
+        }
+        if (focused != null)
+        {
+            GUI.Box(new Rect(Screen.width * 0.5f - 145, Screen.height - 92, 290, 38), "[E] " + focused.Prompt);
+        }
     }
 }
