@@ -3,7 +3,7 @@ using UnityEngine;
 public class WorldClue : Interactable
 {
     private bool found;
-    private void Reset() { prompt = "Taş işaretini incele"; }
+    private void Awake() { prompt = "Taş işaretini incele"; }
 
     public override void Interact(GameObject actor)
     {
