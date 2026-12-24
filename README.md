@@ -10,7 +10,7 @@
 Bu depo, Unity projesinin ilk kaynak iskeletini içerir. Henüz tamamlanmış oyun veya APK değildir.
 
 ## Unity ile açma
-Bu depo artık Unity 6.3 LTS proje yapısını, paket manifestini ve açılış sahnesini içerir. Unity Hub'dan Unity 6.3 LTS ve Android Build Support (Android SDK & NDK Tools + OpenJDK) modüllerini kurun. Depoyu klonlayın/ZIP olarak indirin ve Unity Hub > Add ile proje klasörünü açın. `Assets/Scenes/ValleyPrototype.unity` açılış sahnesidir. Ayrıntılı adımlar: `Documentation/05_OPEN_IN_UNITY.md`.
+Bu depo artık Unity 6.3 LTS proje yapısını, paket manifestini ve açılış sahnesini içerir. Unity Hub'dan Unity 6.3 LTS ve Android Build Support (Android SDK & NDK Tools + OpenJDK) modüllerini kurun. Depoyu klonlayın/ZIP olarak indirin ve Unity Hub > Add ile proje klasörünü açın. `Assets/Scenes/ValleyPrototype.unity` açılış sahnesidir. Ayrıntılı adımlar: `Documentation/05_OPEN_IN_UNITY.md`. APK için Unity menüsünde `Nartlar > Build > Android APK` komutu bulunur.
 
 ## Kontroller (ilk prototip)
 - WASD: hareket
