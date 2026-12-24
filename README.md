@@ -10,18 +10,16 @@
 Bu depo, Unity projesinin ilk kaynak iskeletini içerir. Henüz tamamlanmış oyun veya APK değildir.
 
 ## Unity ile açma
-1. Unity Hub'da **3D Core** şablonuyla yeni proje oluşturun (Unity 6 LTS veya 2022.3 LTS).
-2. Bu depodaki `Assets` klasörünü yeni projenin içine kopyalayın.
-3. `Assets/Scenes/README.md` içindeki adımlarla ilk test sahnesini kurun.
-4. Player nesnesine CharacterController ve PlayerMovement ekleyin; kamera rig'ini ThirdPersonCamera ile yapılandırın.
+Bu depo artık Unity 6.3 LTS proje yapısını, paket manifestini ve açılış sahnesini içerir. Unity Hub'dan Unity 6.3 LTS ve Android Build Support (Android SDK & NDK Tools + OpenJDK) modüllerini kurun. Depoyu klonlayın/ZIP olarak indirin ve Unity Hub > Add ile proje klasörünü açın. `Assets/Scenes/ValleyPrototype.unity` açılış sahnesidir. Ayrıntılı adımlar: `Documentation/05_OPEN_IN_UNITY.md`.
 
 ## Kontroller (ilk prototip)
 - WASD: hareket
 - Mouse: kamera
 - Shift: koş
 - Space: zıpla
-- Sol fare: saldır (savaş sistemi henüz eklenmedi)
-- E: etkileşim (etkileşim sistemi henüz eklenmedi)
+- J veya sol fare: saldır
+- E: etkileşim
+- Android: yön tuşları, koş, zıpla, vur, etkileşim ve sağ tarafta sürükleyerek kamera
 
 ## Kültürel doğruluk ilkesi
 Nart anlatılarının farklı Adıge/Çerkes derlemelerinde varyantları bulunur. Kaynakla doğrulanmayan yeni olaylar, mitolojik gerçek olarak değil **oyun için özgün kurgu** olarak işaretlenecektir.
