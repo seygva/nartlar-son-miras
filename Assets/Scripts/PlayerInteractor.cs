@@ -1,35 +1,28 @@
 using UnityEngine;
 
-public class PlayerInteractor : MonoBehaviour
+public class PlayerCombat : MonoBehaviour
 {
-    public Transform view;
-    public float distance = 3.2f;
-    private Interactable focused;
-
-    private void Awake()
-    {
-        if (view == null && Camera.main != null) view = Camera.main.transform;
-    }
+    public float range = 2.2f;
+    public int damage = 25;
+    public float cooldown = 0.65f;
+    private float nextAttack;
 
     private void Update()
     {
-        focused = null;
-        if (view != null && Physics.Raycast(view.position, view.forward, out RaycastHit hit, distance))
-            focused = hit.collider.GetComponentInParent<Interactable>();
-
-        if (focused != null && Input.GetKeyDown(KeyCode.E))
-            focused.Interact(gameObject);
-    }
-
-    private void OnGUI()
-    {
-        if (QuestManager.Instance != null)
+        if ((Input.GetKeyDown(KeyCode.J) || Input.GetMouseButtonDown(0)) && Time.time >= nextAttack)
         {
-            GUI.Box(new Rect(14, 14, 430, 54), "GÖREV\n" + QuestManager.Instance.CurrentMessage);
-        }
-        if (focused != null)
-        {
-            GUI.Box(new Rect(Screen.width * 0.5f - 145, Screen.height - 92, 290, 38), "[E] " + focused.Prompt);
+            nextAttack = Time.time + cooldown;
+            Vector3 center = transform.position + Vector3.up;
+            Collider[] hits = Physics.OverlapSphere(center + transform.forward * 1.1f, range * 0.65f);
+            foreach (Collider hit in hits)
+            {
+                Health health = hit.GetComponentInParent<Health>();
+                if (health != null && hit.transform.root != transform.root && hit.GetComponentInParent<EnemyAI>() != null)
+                {
+                    health.TakeDamage(damage);
+                    break;
+                }
+            }
         }
     }
 }
