@@ -7,9 +7,11 @@ public class MobileControls : MonoBehaviour
     public static bool RunHeld { get; private set; }
     private static bool attackPressed;
     private static bool interactPressed;
+    private static bool jumpPressed;
 
     public static bool ConsumeAttack() { bool value = attackPressed; attackPressed = false; return value; }
     public static bool ConsumeInteract() { bool value = interactPressed; interactPressed = false; return value; }
+    public static bool ConsumeJump() { bool value = jumpPressed; jumpPressed = false; return value; }
 
     private void OnGUI()
     {
@@ -34,5 +36,7 @@ public class MobileControls : MonoBehaviour
             attackPressed = true;
         if (GUI.Button(new Rect(actionX + s + 10, actionY, s, s), "ETKİLEŞ"))
             interactPressed = true;
+        if (GUI.Button(new Rect(actionX, actionY, s, s), "ZIPLA"))
+            jumpPressed = true;
     }
 }
